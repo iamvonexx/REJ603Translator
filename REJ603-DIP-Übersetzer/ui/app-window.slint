@@ -1,0 +1,640 @@
+import { Button, VerticalBox, Switch, Palette, StyleMetrics, HorizontalBox, CheckBox } from "std-widgets.slint";
+
+export component AppWindow inherits Window {
+
+    callback S1_toggle(bool);
+    callback S2_toggle();
+    callback S3_toggle();
+    callback S4_toggle();
+    callback S5_toggle();
+    callback S6_toggle();
+    callback S7_toggle();
+    callback S8_toggle();
+
+    callback CT1_toggle(bool);
+    callback CT2_toggle();
+    callback CT3_toggle();
+    callback CT4_toggle();
+    callback CT5_toggle();
+
+
+    VerticalBox {
+
+        Text {
+            text: "Stellen Sie die Schalter so ein, wie sie auf dem REJ603 eingestellt sind";
+            font-size: 18px;
+            color: white;
+            horizontal-alignment: center;
+        }
+
+        HorizontalBox{
+
+        CT1_Checkbox := CheckBox {
+            text: "CT1";
+            toggled => {
+                root.CT1_toggle(true);
+                debug("CT1 toggled", self.checked);
+                CT2_Checkbox.checked = false;
+                CT3_Checkbox.checked = false;
+                CT4_Checkbox.checked = false;
+                CT5_Checkbox.checked = false;
+            }
+        }
+
+        CT2_Checkbox := CheckBox {
+            text: "CT2";
+            toggled => {
+                root.CT2_toggle();
+                debug("CT2 toggled", self.checked);
+                CT1_Checkbox.checked = false;
+                CT3_Checkbox.checked = false;
+                CT4_Checkbox.checked = false;
+                CT5_Checkbox.checked = false;
+            }
+        }
+
+        CT3_Checkbox := CheckBox {
+            text: "CT3";
+            toggled => {
+                root.CT3_toggle();
+                debug("CT3 toggled", self.checked);
+                CT1_Checkbox.checked = false;
+                CT2_Checkbox.checked = false;
+                CT4_Checkbox.checked = false;
+                CT5_Checkbox.checked = false;
+            }
+        }
+
+        CT4_Checkbox := CheckBox {
+            text: "CT4";
+            toggled => {
+                root.CT4_toggle();
+                debug("CT4 toggled", self.checked);
+                CT1_Checkbox.checked = false;
+                CT2_Checkbox.checked = false;
+                CT3_Checkbox.checked = false;
+                CT5_Checkbox.checked = false;
+            }
+        }
+
+        CT5_Checkbox := CheckBox {
+            text: "CT5";
+            toggled => {
+            root.CT5_toggle();
+            debug("CT5 toggled", self.checked);
+            CT1_Checkbox.checked = false;
+            CT2_Checkbox.checked = false;
+            CT3_Checkbox.checked = false;
+            CT4_Checkbox.checked = false;
+            }
+        }
+
+        }
+
+    HorizontalBox {
+
+    VerticalBox {
+    VerticalBox {
+            Text {
+                text: "S1 DIP-Schalter";
+                font-size: 16px;
+                color: white;
+            }
+
+
+
+            Switch {
+
+                text: self.checked ? "S1-1 on" : "S1-1 off";
+                checked: true;
+                toggled() => {
+                    debug("Switch checked: ",self.checked);
+                    root.S1_toggle(true);
+                }
+            }
+
+            Switch {
+
+                text: self.checked ? "S1-2 on" : "S1-2 off";
+                checked: true;
+                toggled() => {
+                    debug("Switch checked: ",self.checked);
+                    root.S2_toggle();
+                }
+            }
+
+             Switch {
+
+                 text: self.checked ? "S1-3 on" : "S1-1 off";
+                 checked: true;
+                 toggled() => {
+                     debug("Switch checked: ",self.checked);
+                     root.S3_toggle();
+                }
+             }
+
+             Switch {
+
+                 text: self.checked ? "S1-4 on" : "S1-4 off";
+                 checked: true;
+                 toggled() => {
+                     debug("Switch checked: ",self.checked);
+                     root.S4_toggle();
+                }
+             }
+
+             Switch {
+
+                 text: self.checked ? "S1-5 on" : "S1-5 off";
+                 checked: true;
+                 toggled() => {
+                     debug("Switch checked: ",self.checked);
+                     root.S5_toggle();
+                }
+             }
+
+            Switch {
+
+                text: self.checked ? "S1-6 on" : "S1-6 off";
+                checked: true;
+                toggled() => {
+                    debug("Switch checked: ",self.checked);
+                    root.S6_toggle();
+                }
+            }
+
+            Switch {
+
+                text: self.checked ? "S1-7 on" : "S1-7 off";
+                checked: true;
+                toggled() => {
+                    debug("Switch checked: ",self.checked);
+                    root.S7_toggle();
+                }
+            }
+
+            Switch {
+
+                text: self.checked ? "S1-8 on" : "S1-8 off";
+                checked: true;
+                toggled() => {
+                    debug("Switch checked: ",self.checked);
+                    root.S8_toggle();
+                }
+            }
+    }
+
+
+    VerticalBox {
+        Text {
+            text: "S2 DIP-Schalter";
+            font-size: 16px;
+            color: white;
+        }
+
+
+        Switch {
+
+            text: self.checked ? "S2-1 on" : "S2-1 off";
+            checked: true;
+            toggled() => {
+                debug("Switch checked: ",self.checked);
+                root.S1_toggle(true);
+            }
+        }
+
+        Switch {
+
+            text: self.checked ? "S2-2 on" : "S2-2 off";
+            checked: true;
+            toggled() => {
+                debug("Switch checked: ",self.checked);
+                root.S2_toggle();
+            }
+        }
+
+        Switch {
+
+            text: self.checked ? "S2-3 on" : "S2-3 off";
+            checked: true;
+            toggled() => {
+                debug("Switch checked: ",self.checked);
+                root.S3_toggle();
+            }
+        }
+
+        Switch {
+
+            text: self.checked ? "S2-4 on" : "S2-4 off";
+            checked: true;
+            toggled() => {
+                debug("Switch checked: ",self.checked);
+                root.S4_toggle();
+            }
+        }
+
+        Switch {
+
+            text: self.checked ? "S2-5 on" : "S2-5 off";
+            checked: true;
+            toggled() => {
+                debug("Switch checked: ",self.checked);
+                root.S5_toggle();
+            }
+        }
+
+        Switch {
+
+            text: self.checked ? "S2-6 on" : "S2-6 off";
+            checked: true;
+            toggled() => {
+                debug("Switch checked: ",self.checked);
+                root.S6_toggle();
+            }
+        }
+
+        Switch {
+
+            text: self.checked ? "S2-7 on" : "S2-7 off";
+            checked: true;
+            toggled() => {
+                debug("Switch checked: ",self.checked);
+                root.S7_toggle();
+            }
+        }
+
+        Switch {
+
+            text: self.checked ? "S2-8 on" : "S2-8 off";
+            checked: true;
+            toggled() => {
+                debug("Switch checked: ",self.checked);
+                root.S8_toggle();
+            }
+        }
+    }
+    }
+
+    VerticalBox {
+    VerticalBox {
+        Text {
+            text: "S3 DIP-Schalter";
+            font-size: 16px;
+            color: white;
+        }
+
+
+        Switch {
+
+            text: self.checked ? "S3-1 on" : "S3-1 off";
+            checked: true;
+            toggled() => {
+                debug("Switch checked: ",self.checked);
+                root.S1_toggle(true);
+            }
+        }
+
+        Switch {
+
+            text: self.checked ? "S3-2 on" : "S3-2 off";
+            checked: true;
+            toggled() => {
+                debug("Switch checked: ",self.checked);
+                root.S2_toggle();
+            }
+        }
+
+        Switch {
+
+            text: self.checked ? "S3-3 on" : "S3-3 off";
+            checked: true;
+            toggled() => {
+                debug("Switch checked: ",self.checked);
+                root.S3_toggle();
+            }
+        }
+
+        Switch {
+
+            text: self.checked ? "S3-4 on" : "S3-4 off";
+            checked: true;
+            toggled() => {
+                debug("Switch checked: ",self.checked);
+                root.S4_toggle();
+            }
+        }
+
+        Switch {
+
+            text: self.checked ? "S3-5 on" : "S3-5 off";
+            checked: true;
+            toggled() => {
+                debug("Switch checked: ",self.checked);
+                root.S5_toggle();
+            }
+        }
+
+        Switch {
+
+            text: self.checked ? "S3-6 on" : "S3-6 off";
+            checked: true;
+            toggled() => {
+                debug("Switch checked: ",self.checked);
+                root.S6_toggle();
+            }
+        }
+
+        Switch {
+
+            text: self.checked ? "S3-7 on" : "S3-7 off";
+            checked: true;
+            toggled() => {
+                debug("Switch checked: ",self.checked);
+                root.S7_toggle();
+            }
+        }
+
+        Switch {
+
+            text: self.checked ? "S3-8 on" : "S3-8 off";
+            checked: true;
+            toggled() => {
+                debug("Switch checked: ",self.checked);
+                root.S8_toggle();
+            }
+        }
+    }
+
+    VerticalBox {
+        Text {
+            text: "S4 DIP-Schalter";
+            font-size: 16px;
+            color: white;
+        }
+
+
+        Switch {
+
+            text: self.checked ? "S4-1 on" : "S4-1 off";
+            checked: true;
+            toggled() => {
+                debug("Switch checked: ",self.checked);
+                root.S1_toggle(true);
+            }
+        }
+
+        Switch {
+
+            text: self.checked ? "S4-2 on" : "S4-2 off";
+            checked: true;
+            toggled() => {
+                debug("Switch checked: ",self.checked);
+                root.S2_toggle();
+            }
+        }
+
+        Switch {
+
+            text: self.checked ? "S4-3 on" : "S4-3 off";
+            checked: true;
+            toggled() => {
+                debug("Switch checked: ",self.checked);
+                root.S3_toggle();
+            }
+        }
+
+        Switch {
+
+            text: self.checked ? "S4-4 on" : "S4-4 off";
+            checked: true;
+            toggled() => {
+                debug("Switch checked: ",self.checked);
+                root.S4_toggle();
+            }
+        }
+
+        Switch {
+
+            text: self.checked ? "S4-5 on" : "S4-5 off";
+            checked: true;
+            toggled() => {
+                debug("Switch checked: ",self.checked);
+                root.S5_toggle();
+            }
+        }
+
+        Switch {
+
+            text: self.checked ? "S4-6 on" : "S4-6 off";
+            checked: true;
+            toggled() => {
+                debug("Switch checked: ",self.checked);
+                root.S6_toggle();
+            }
+        }
+
+        Switch {
+
+            text: self.checked ? "S4-7 on" : "S4-7 off";
+            checked: true;
+            toggled() => {
+                debug("Switch checked: ",self.checked);
+                root.S7_toggle();
+            }
+        }
+
+        Switch {
+
+            text: self.checked ? "S4-8 on" : "S4-8 off";
+            checked: true;
+            toggled() => {
+                debug("Switch checked: ",self.checked);
+                root.S8_toggle();
+            }
+        }
+    }
+    }
+
+
+    VerticalBox {
+        VerticalBox {
+            Text {
+                text: "S5 DIP-Schalter";
+                font-size: 16px;
+                color: white;
+            }
+
+
+            Switch {
+
+                text: self.checked ? "S5-1 on" : "S5-1 off";
+                checked: true;
+                toggled() => {
+                    debug("Switch checked: ",self.checked);
+                    root.S1_toggle(true);
+                }
+            }
+
+            Switch {
+
+                text: self.checked ? "S5-2 on" : "S5-2 off";
+                checked: true;
+                toggled() => {
+                    debug("Switch checked: ",self.checked);
+                    root.S2_toggle();
+                }
+            }
+
+            Switch {
+
+                text: self.checked ? "S5-3 on" : "S5-3 off";
+                checked: true;
+                toggled() => {
+                    debug("Switch checked: ",self.checked);
+                    root.S3_toggle();
+                }
+            }
+
+            Switch {
+
+                text: self.checked ? "S5-4 on" : "S5-4 off";
+                checked: true;
+                toggled() => {
+                    debug("Switch checked: ",self.checked);
+                    root.S4_toggle();
+                }
+            }
+
+            Switch {
+
+                text: self.checked ? "S5-5 on" : "S5-5 off";
+                checked: true;
+                toggled() => {
+                    debug("Switch checked: ",self.checked);
+                    root.S5_toggle();
+                }
+            }
+
+            Switch {
+
+                text: self.checked ? "S5-6 on" : "S5-6 off";
+                checked: true;
+                toggled() => {
+                    debug("Switch checked: ",self.checked);
+                    root.S6_toggle();
+                }
+            }
+
+            Switch {
+
+                text: self.checked ? "S5-7 on" : "S5-7 off";
+                checked: true;
+                toggled() => {
+                    debug("Switch checked: ",self.checked);
+                    root.S7_toggle();
+                }
+            }
+
+            Switch {
+
+                text: self.checked ? "S5-8 on" : "S5-8 off";
+                checked: true;
+                toggled() => {
+                    debug("Switch checked: ",self.checked);
+                    root.S8_toggle();
+                }
+            }
+        }
+
+        VerticalBox {
+            Text {
+                text: "S6 DIP-Schalter";
+                font-size: 16px;
+                color: white;
+            }
+
+
+            Switch {
+
+                text: self.checked ? "S6-1 on" : "S6-1 off";
+                checked: true;
+                toggled() => {
+                    debug("Switch checked: ",self.checked);
+                    root.S1_toggle(true);
+                }
+            }
+
+            Switch {
+
+                text: self.checked ? "S6-2 on" : "S6-2 off";
+                checked: true;
+                toggled() => {
+                    debug("Switch checked: ",self.checked);
+                    root.S2_toggle();
+                }
+            }
+
+            Switch {
+
+                text: self.checked ? "S6-3 on" : "S6-3 off";
+                checked: true;
+                toggled() => {
+                    debug("Switch checked: ",self.checked);
+                    root.S3_toggle();
+                }
+            }
+
+            Switch {
+
+                text: self.checked ? "S6-4 on" : "S6-4 off";
+                checked: true;
+                toggled() => {
+                    debug("Switch checked: ",self.checked);
+                    root.S4_toggle();
+                }
+            }
+
+            Switch {
+
+                text: self.checked ? "S6-5 on" : "S6-5 off";
+                checked: true;
+                toggled() => {
+                    debug("Switch checked: ",self.checked);
+                    root.S5_toggle();
+                }
+            }
+
+            Switch {
+
+                text: self.checked ? "S6-6 on" : "S6-6 off";
+                checked: true;
+                toggled() => {
+                    debug("Switch checked: ",self.checked);
+                    root.S6_toggle();
+                }
+            }
+
+            Switch {
+
+                text: self.checked ? "S6-7 on" : "S6-7 off";
+                checked: true;
+                toggled() => {
+                    debug("Switch checked: ",self.checked);
+                    root.S7_toggle();
+                }
+            }
+
+            Switch {
+
+                text: self.checked ? "S6-8 on" : "S6-8 off";
+                checked: true;
+                toggled() => {
+                    debug("Switch checked: ",self.checked);
+                    root.S8_toggle();
+                }
+            }
+        }
+    }
+}
+}
+}
