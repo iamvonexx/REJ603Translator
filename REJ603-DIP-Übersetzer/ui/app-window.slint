@@ -3,19 +3,23 @@ import { Button, VerticalBox, Switch, Palette, StyleMetrics, HorizontalBox, Chec
 export component AppWindow inherits Window {
 
     callback S1_toggle(bool);
-    callback S2_toggle();
-    callback S3_toggle();
-    callback S4_toggle();
-    callback S5_toggle();
-    callback S6_toggle();
-    callback S7_toggle();
-    callback S8_toggle();
+    callback S2_toggle(bool);
+    callback S4_toggle(bool);
+    callback S3_toggle(bool);
+    callback S5_toggle(bool);
+    callback S6_toggle(bool);
+    callback S7_toggle(bool);
+    callback S8_toggle(bool);
 
     callback CT1_toggle(bool);
-    callback CT2_toggle();
-    callback CT3_toggle();
-    callback CT4_toggle();
-    callback CT5_toggle();
+    callback CT2_toggle(bool);
+    callback CT3_toggle(bool);
+    callback CT4_toggle(bool);
+    callback CT5_toggle(bool);
+
+    callback update-clicked();
+
+    in property <int> i_nenn;
 
 
     VerticalBox {
@@ -31,6 +35,7 @@ export component AppWindow inherits Window {
 
         CT1_Checkbox := CheckBox {
             text: "CT1";
+            checked: true;
             toggled => {
                 root.CT1_toggle(true);
                 debug("CT1 toggled", self.checked);
@@ -44,7 +49,7 @@ export component AppWindow inherits Window {
         CT2_Checkbox := CheckBox {
             text: "CT2";
             toggled => {
-                root.CT2_toggle();
+                root.CT2_toggle(true);
                 debug("CT2 toggled", self.checked);
                 CT1_Checkbox.checked = false;
                 CT3_Checkbox.checked = false;
@@ -56,7 +61,7 @@ export component AppWindow inherits Window {
         CT3_Checkbox := CheckBox {
             text: "CT3";
             toggled => {
-                root.CT3_toggle();
+                root.CT3_toggle(true);
                 debug("CT3 toggled", self.checked);
                 CT1_Checkbox.checked = false;
                 CT2_Checkbox.checked = false;
@@ -68,7 +73,7 @@ export component AppWindow inherits Window {
         CT4_Checkbox := CheckBox {
             text: "CT4";
             toggled => {
-                root.CT4_toggle();
+                root.CT4_toggle(true);
                 debug("CT4 toggled", self.checked);
                 CT1_Checkbox.checked = false;
                 CT2_Checkbox.checked = false;
@@ -80,7 +85,7 @@ export component AppWindow inherits Window {
         CT5_Checkbox := CheckBox {
             text: "CT5";
             toggled => {
-            root.CT5_toggle();
+            root.CT5_toggle(true);
             debug("CT5 toggled", self.checked);
             CT1_Checkbox.checked = false;
             CT2_Checkbox.checked = false;
@@ -119,7 +124,7 @@ export component AppWindow inherits Window {
                 checked: true;
                 toggled() => {
                     debug("Switch checked: ",self.checked);
-                    root.S2_toggle();
+                    root.S2_toggle(true);
                 }
             }
 
@@ -129,7 +134,7 @@ export component AppWindow inherits Window {
                  checked: true;
                  toggled() => {
                      debug("Switch checked: ",self.checked);
-                     root.S3_toggle();
+                     root.S3_toggle(true);
                 }
              }
 
@@ -139,9 +144,26 @@ export component AppWindow inherits Window {
                  checked: true;
                  toggled() => {
                      debug("Switch checked: ",self.checked);
-                     root.S4_toggle();
+                     root.S4_toggle(true);
                 }
              }
+
+            Rectangle {
+                height: 100px;
+                Text {
+                    color: black;
+                    font-size: 18px;
+                    text: root.i_nenn;
+                }
+
+                
+            }
+
+            Button {
+                    text: "Aktualisieren";
+                    clicked => { root.update-clicked(); }
+                }
+
 
              Switch {
 
@@ -149,7 +171,7 @@ export component AppWindow inherits Window {
                  checked: true;
                  toggled() => {
                      debug("Switch checked: ",self.checked);
-                     root.S5_toggle();
+                     root.S5_toggle(true);
                 }
              }
 
@@ -159,7 +181,7 @@ export component AppWindow inherits Window {
                 checked: true;
                 toggled() => {
                     debug("Switch checked: ",self.checked);
-                    root.S6_toggle();
+                    root.S6_toggle(true);
                 }
             }
 
@@ -169,7 +191,7 @@ export component AppWindow inherits Window {
                 checked: true;
                 toggled() => {
                     debug("Switch checked: ",self.checked);
-                    root.S7_toggle();
+                    root.S7_toggle(true);
                 }
             }
 
@@ -179,7 +201,7 @@ export component AppWindow inherits Window {
                 checked: true;
                 toggled() => {
                     debug("Switch checked: ",self.checked);
-                    root.S8_toggle();
+                    root.S8_toggle(true);
                 }
             }
     }
@@ -209,7 +231,7 @@ export component AppWindow inherits Window {
             checked: true;
             toggled() => {
                 debug("Switch checked: ",self.checked);
-                root.S2_toggle();
+                root.S2_toggle(true);
             }
         }
 
@@ -219,7 +241,7 @@ export component AppWindow inherits Window {
             checked: true;
             toggled() => {
                 debug("Switch checked: ",self.checked);
-                root.S3_toggle();
+                root.S3_toggle(true);
             }
         }
 
@@ -229,7 +251,7 @@ export component AppWindow inherits Window {
             checked: true;
             toggled() => {
                 debug("Switch checked: ",self.checked);
-                root.S4_toggle();
+                root.S4_toggle(true);
             }
         }
 
@@ -239,7 +261,7 @@ export component AppWindow inherits Window {
             checked: true;
             toggled() => {
                 debug("Switch checked: ",self.checked);
-                root.S5_toggle();
+                root.S5_toggle(true);
             }
         }
 
@@ -249,7 +271,7 @@ export component AppWindow inherits Window {
             checked: true;
             toggled() => {
                 debug("Switch checked: ",self.checked);
-                root.S6_toggle();
+                root.S6_toggle(true);
             }
         }
 
@@ -259,7 +281,7 @@ export component AppWindow inherits Window {
             checked: true;
             toggled() => {
                 debug("Switch checked: ",self.checked);
-                root.S7_toggle();
+                root.S7_toggle(true);
             }
         }
 
@@ -269,7 +291,7 @@ export component AppWindow inherits Window {
             checked: true;
             toggled() => {
                 debug("Switch checked: ",self.checked);
-                root.S8_toggle();
+                root.S8_toggle(true);
             }
         }
     }
@@ -300,7 +322,7 @@ export component AppWindow inherits Window {
             checked: true;
             toggled() => {
                 debug("Switch checked: ",self.checked);
-                root.S2_toggle();
+                root.S2_toggle(true);
             }
         }
 
@@ -310,7 +332,7 @@ export component AppWindow inherits Window {
             checked: true;
             toggled() => {
                 debug("Switch checked: ",self.checked);
-                root.S3_toggle();
+                root.S3_toggle(true);
             }
         }
 
@@ -320,7 +342,7 @@ export component AppWindow inherits Window {
             checked: true;
             toggled() => {
                 debug("Switch checked: ",self.checked);
-                root.S4_toggle();
+                root.S4_toggle(true);
             }
         }
 
@@ -330,7 +352,7 @@ export component AppWindow inherits Window {
             checked: true;
             toggled() => {
                 debug("Switch checked: ",self.checked);
-                root.S5_toggle();
+                root.S5_toggle(true);
             }
         }
 
@@ -340,7 +362,7 @@ export component AppWindow inherits Window {
             checked: true;
             toggled() => {
                 debug("Switch checked: ",self.checked);
-                root.S6_toggle();
+                root.S6_toggle(true);
             }
         }
 
@@ -350,7 +372,7 @@ export component AppWindow inherits Window {
             checked: true;
             toggled() => {
                 debug("Switch checked: ",self.checked);
-                root.S7_toggle();
+                root.S7_toggle(true);
             }
         }
 
@@ -360,7 +382,7 @@ export component AppWindow inherits Window {
             checked: true;
             toggled() => {
                 debug("Switch checked: ",self.checked);
-                root.S8_toggle();
+                root.S8_toggle(true);
             }
         }
     }
@@ -389,7 +411,7 @@ export component AppWindow inherits Window {
             checked: true;
             toggled() => {
                 debug("Switch checked: ",self.checked);
-                root.S2_toggle();
+                root.S2_toggle(true);
             }
         }
 
@@ -399,7 +421,7 @@ export component AppWindow inherits Window {
             checked: true;
             toggled() => {
                 debug("Switch checked: ",self.checked);
-                root.S3_toggle();
+                root.S3_toggle(true);
             }
         }
 
@@ -409,7 +431,7 @@ export component AppWindow inherits Window {
             checked: true;
             toggled() => {
                 debug("Switch checked: ",self.checked);
-                root.S4_toggle();
+                root.S4_toggle(true);
             }
         }
 
@@ -419,7 +441,7 @@ export component AppWindow inherits Window {
             checked: true;
             toggled() => {
                 debug("Switch checked: ",self.checked);
-                root.S5_toggle();
+                root.S5_toggle(true);
             }
         }
 
@@ -429,7 +451,7 @@ export component AppWindow inherits Window {
             checked: true;
             toggled() => {
                 debug("Switch checked: ",self.checked);
-                root.S6_toggle();
+                root.S6_toggle(true);
             }
         }
 
@@ -439,7 +461,7 @@ export component AppWindow inherits Window {
             checked: true;
             toggled() => {
                 debug("Switch checked: ",self.checked);
-                root.S7_toggle();
+                root.S7_toggle(true);
             }
         }
 
@@ -449,7 +471,7 @@ export component AppWindow inherits Window {
             checked: true;
             toggled() => {
                 debug("Switch checked: ",self.checked);
-                root.S8_toggle();
+                root.S8_toggle(true);
             }
         }
     }
@@ -481,7 +503,7 @@ export component AppWindow inherits Window {
                 checked: true;
                 toggled() => {
                     debug("Switch checked: ",self.checked);
-                    root.S2_toggle();
+                    root.S2_toggle(true);
                 }
             }
 
@@ -491,7 +513,7 @@ export component AppWindow inherits Window {
                 checked: true;
                 toggled() => {
                     debug("Switch checked: ",self.checked);
-                    root.S3_toggle();
+                    root.S3_toggle(true);
                 }
             }
 
@@ -501,7 +523,7 @@ export component AppWindow inherits Window {
                 checked: true;
                 toggled() => {
                     debug("Switch checked: ",self.checked);
-                    root.S4_toggle();
+                    root.S4_toggle(true);
                 }
             }
 
@@ -511,7 +533,7 @@ export component AppWindow inherits Window {
                 checked: true;
                 toggled() => {
                     debug("Switch checked: ",self.checked);
-                    root.S5_toggle();
+                    root.S5_toggle(true);
                 }
             }
 
@@ -521,7 +543,7 @@ export component AppWindow inherits Window {
                 checked: true;
                 toggled() => {
                     debug("Switch checked: ",self.checked);
-                    root.S6_toggle();
+                    root.S6_toggle(true);
                 }
             }
 
@@ -531,7 +553,7 @@ export component AppWindow inherits Window {
                 checked: true;
                 toggled() => {
                     debug("Switch checked: ",self.checked);
-                    root.S7_toggle();
+                    root.S7_toggle(true);
                 }
             }
 
@@ -541,7 +563,7 @@ export component AppWindow inherits Window {
                 checked: true;
                 toggled() => {
                     debug("Switch checked: ",self.checked);
-                    root.S8_toggle();
+                    root.S8_toggle(true);
                 }
             }
         }
@@ -570,7 +592,7 @@ export component AppWindow inherits Window {
                 checked: true;
                 toggled() => {
                     debug("Switch checked: ",self.checked);
-                    root.S2_toggle();
+                    root.S2_toggle(true);
                 }
             }
 
@@ -580,7 +602,7 @@ export component AppWindow inherits Window {
                 checked: true;
                 toggled() => {
                     debug("Switch checked: ",self.checked);
-                    root.S3_toggle();
+                    root.S3_toggle(true);
                 }
             }
 
@@ -590,7 +612,7 @@ export component AppWindow inherits Window {
                 checked: true;
                 toggled() => {
                     debug("Switch checked: ",self.checked);
-                    root.S4_toggle();
+                    root.S4_toggle(true);
                 }
             }
 
@@ -600,7 +622,7 @@ export component AppWindow inherits Window {
                 checked: true;
                 toggled() => {
                     debug("Switch checked: ",self.checked);
-                    root.S5_toggle();
+                    root.S5_toggle(true);
                 }
             }
 
@@ -610,7 +632,7 @@ export component AppWindow inherits Window {
                 checked: true;
                 toggled() => {
                     debug("Switch checked: ",self.checked);
-                    root.S6_toggle();
+                    root.S6_toggle(true);
                 }
             }
 
@@ -620,7 +642,7 @@ export component AppWindow inherits Window {
                 checked: true;
                 toggled() => {
                     debug("Switch checked: ",self.checked);
-                    root.S7_toggle();
+                    root.S7_toggle(true);
                 }
             }
 
@@ -630,7 +652,7 @@ export component AppWindow inherits Window {
                 checked: true;
                 toggled() => {
                     debug("Switch checked: ",self.checked);
-                    root.S8_toggle();
+                    root.S8_toggle(true);
                 }
             }
         }
