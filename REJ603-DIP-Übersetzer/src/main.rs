@@ -117,19 +117,6 @@ fn main() -> Result<(), Box<dyn Error>> {
         }
     });
 
-//    println!("{}", ct_wahl.borrow()[sw_wahl as usize]);
-//    let ui_handle = ui.as_weak();
-//    match ct_wahl.borrow().get(sw_wahl) {
-//        Some(wert) => println!("{}", wert),
-//        None => println!("Kein Wert an Index {}", sw_wahl),
-//    }
-
-//    ui.set_iNenn(ct_wahl.borrow().get(sw_wahl));
-
-    //if let Some(&wert) = ct_wahl.borrow().get(sw_wahl) {
-    //    ui.set_i_nenn(wert);
-    //}
-
     ui.on_update_clicked(move || {
         let ui: AppWindow = ui_handle.upgrade().unwrap();
             let idx: usize = sw.get();
