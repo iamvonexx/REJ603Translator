@@ -62,10 +62,15 @@ export component AppWindow inherits Window {
     callback CT4_toggle(bool);
     callback CT5_toggle(bool);
 
-    callback update-clicked();
+    callback update-s1-clicked();
+    callback update-s2-1-4-clicked();
+    callback update-s2-5-8-clicked();
 
     in property <int> i_nenn;
 
+    in property <float> t_groesser;
+
+    in property <float> t_o_groesser;
 
     VerticalBox {
 
@@ -206,7 +211,7 @@ export component AppWindow inherits Window {
 
             Button {
                     text: "Aktualisieren";
-                    clicked => { root.update-clicked(); debug("iNenn: ", root.i_nenn) }
+                    clicked => { root.update-s1-clicked(); debug("iNenn: ", root.i_nenn) }
                 }
 
 
@@ -301,6 +306,22 @@ export component AppWindow inherits Window {
             }
         }
 
+        Rectangle {
+                height: 25px;
+                Text {
+                    color: white;
+                    font-size: 18px;
+                    text: root.t_groesser;
+                }
+
+                
+            }
+
+            Button {
+                    text: "Aktualisieren";
+                    clicked => { root.update-s2-1-4-clicked(); debug("Auslösezeit I>: ", root.t_groesser) }
+                }
+
         Switch {
 
             text: self.checked ? "S2-5 on" : "S2-5 off";
@@ -340,6 +361,22 @@ export component AppWindow inherits Window {
                 root.S2_8_toggle(self.checked);
             }
         }
+
+        Rectangle {
+                height: 25px;
+                Text {
+                    color: white;
+                    font-size: 18px;
+                    text: root.t_o_groesser;
+                }
+
+                
+            }
+
+            Button {
+                    text: "Aktualisieren";
+                    clicked => { root.update-s2-5-8-clicked(); debug("Auslösezeit IO: ", root.t_o_groesser) }
+                }
     }
     }
 
