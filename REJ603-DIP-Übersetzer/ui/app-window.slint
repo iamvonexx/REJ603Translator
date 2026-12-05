@@ -65,12 +65,18 @@ export component AppWindow inherits Window {
     callback update-s1-clicked();
     callback update-s2-1-4-clicked();
     callback update-s2-5-8-clicked();
+    callback update-s3-1-5-clicked();
+    callback update-s3-6-8-clicked();
 
     in property <int> i_nenn;
 
     in property <float> t_groesser;
 
     in property <float> t_o_groesser;
+
+    in property <float> i_groesser;
+
+    in property <string> ci_wahl;
 
     VerticalBox {
 
@@ -203,7 +209,7 @@ export component AppWindow inherits Window {
                 Text {
                     color: white;
                     font-size: 18px;
-                    text: root.i_nenn;
+                    text:"iNenn: " + root.i_nenn;
                 }
 
                 
@@ -311,7 +317,7 @@ export component AppWindow inherits Window {
                 Text {
                     color: white;
                     font-size: 18px;
-                    text: root.t_groesser;
+                    text:"t>: " + root.t_groesser;
                 }
 
                 
@@ -367,7 +373,7 @@ export component AppWindow inherits Window {
                 Text {
                     color: white;
                     font-size: 18px;
-                    text: root.t_o_groesser;
+                    text:"tO>: " + root.t_o_groesser;
                 }
 
                 
@@ -439,6 +445,22 @@ export component AppWindow inherits Window {
             }
         }
 
+        Rectangle {
+                height: 25px;
+                Text {
+                    color: white;
+                    font-size: 18px;
+                    text:"i>: " + root.i_groesser;
+                }
+
+                
+            }
+
+        Button {
+                    text: "Aktualisieren";
+                    clicked => { root.update-s3-1-5-clicked(); debug("i>: ", root.i_groesser) }
+                }
+
         Switch {
 
             text: self.checked ? "S3-6 on" : "S3-6 off";
@@ -469,6 +491,22 @@ export component AppWindow inherits Window {
             }
         }
     }
+
+    Rectangle {
+                height: 25px;
+                Text {
+                    color: white;
+                    font-size: 18px;
+                    text:"CI: " + root.ci_wahl;   
+                }
+
+                
+            }
+
+            Button {
+                    text: "Aktualisieren";
+                    clicked => { root.update-s3-6-8-clicked(); debug("CI: ", root.ci_wahl) }
+                }
 
     VerticalBox {
         Text {
