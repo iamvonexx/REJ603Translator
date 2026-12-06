@@ -67,16 +67,24 @@ export component AppWindow inherits Window {
     callback update-s2-5-8-clicked();
     callback update-s3-1-5-clicked();
     callback update-s3-6-8-clicked();
+    callback update-s4-1-5-clicked();
+    callback update-s4-6-8-clicked();
+    callback update-s5-1-4-clicked();
+    callback update-s5-5-8-clicked();
+    callback update-s6-1-4-clicked();
+    callback update-s6-5-8-clicked();
 
     in property <int> i_nenn;
-
     in property <float> t_groesser;
-
     in property <float> t_o_groesser;
-
     in property <float> i_groesser;
-
     in property <string> ci_wahl;
+    in property <float> io_groesser;
+    in property <string> ce_wahl;
+    in property <int> i_gg;
+    in property <float> ausloesezeit_i_gg;
+    in property <int> io_gg;
+    in property <float> ausloesezeit_io_gg;
 
     VerticalBox {
 
@@ -450,7 +458,7 @@ export component AppWindow inherits Window {
                 Text {
                     color: white;
                     font-size: 18px;
-                    text:"i>: " + root.i_groesser;
+                    text:"I>: " + root.i_groesser;
                 }
 
                 
@@ -497,7 +505,7 @@ export component AppWindow inherits Window {
                 Text {
                     color: white;
                     font-size: 18px;
-                    text:"CI: " + root.ci_wahl;   
+                    text:"Kennlinie i>: " + root.ci_wahl;   
                 }
 
                 
@@ -566,6 +574,22 @@ export component AppWindow inherits Window {
             }
         }
 
+        Rectangle {
+                height: 25px;
+                Text {
+                    color: white;
+                    font-size: 18px;
+                    text:"Io>: " + root.io_groesser;
+                }
+
+                
+            }
+
+        Button {
+                    text: "Aktualisieren";
+                    clicked => { root.update-s4-1-5-clicked(); debug("Io>: ", root.io_groesser) }
+                }
+
         Switch {
 
             text: self.checked ? "S4-6 on" : "S4-6 off";
@@ -595,6 +619,22 @@ export component AppWindow inherits Window {
                 root.S4_8_toggle(self.checked);
             }
         }
+
+        Rectangle {
+                height: 25px;
+                Text {
+                    color: white;
+                    font-size: 18px;
+                    text:"Kennlinie Erdfehler: " + root.ce_wahl;   
+                }
+
+                
+            }
+
+            Button {
+                    text: "Aktualisieren";
+                    clicked => { root.update-s4-6-8-clicked(); debug("CE: ", root.ce_wahl) }
+                }
     }
     }
 
@@ -648,6 +688,22 @@ export component AppWindow inherits Window {
                 }
             }
 
+            Rectangle {
+                height: 25px;
+                Text {
+                    color: white;
+                    font-size: 18px;
+                    text:"I>>: " + root.i_gg;
+                }
+
+                
+            }
+
+            Button {
+                    text: "Aktualisieren";
+                    clicked => { root.update-s5-1-4-clicked(); debug("i>>: ", root.i_gg) }
+                }
+
             Switch {
 
                 text: self.checked ? "S5-5 on" : "S5-5 off";
@@ -687,6 +743,22 @@ export component AppWindow inherits Window {
                     root.S5_8_toggle(self.checked);
                 }
             }
+
+            Rectangle {
+                height: 25px;
+                Text {
+                    color: white;
+                    font-size: 18px;
+                    text:"tI>>: " + root.ausloesezeit_i_gg;
+                }
+
+                
+            }
+
+            Button {
+                    text: "Aktualisieren";
+                    clicked => { root.update-s5-5-8-clicked(); debug("it>>: ", root.ausloesezeit_i_gg) }
+                }
         }
 
         VerticalBox {
@@ -737,6 +809,22 @@ export component AppWindow inherits Window {
                 }
             }
 
+            Rectangle {
+                height: 25px;
+                Text {
+                    color: white;
+                    font-size: 18px;
+                    text:"Io>>: " + root.io_gg;
+                }
+
+                
+            }
+
+            Button {
+                    text: "Aktualisieren";
+                    clicked => { root.update-s6-1-4-clicked(); debug("io>>: ", root.io_gg) }
+                }
+
             Switch {
 
                 text: self.checked ? "S6-5 on" : "S6-5 off";
@@ -776,6 +864,22 @@ export component AppWindow inherits Window {
                     root.S6_8_toggle(self.checked);
                 }
             }
+
+            Rectangle {
+                height: 25px;
+                Text {
+                    color: white;
+                    font-size: 18px;
+                    text:"tIo>>: " + root.ausloesezeit_io_gg;
+                }
+
+                
+            }
+
+            Button {
+                    text: "Aktualisieren";
+                    clicked => { root.update-s6-5-8-clicked(); debug("it>>: ", root.ausloesezeit_io_gg) }
+                }
         }
     }
 }
