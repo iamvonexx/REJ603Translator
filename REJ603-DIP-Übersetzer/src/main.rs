@@ -2,9 +2,8 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 use std::error::Error;
-use std::string;
 
-use slint::{Weak};
+//use slint::{Weak};
 
 use std::cell::Cell;
 
@@ -33,6 +32,18 @@ fn main() -> Result<(), Box<dyn Error>> {
 
     let ci_wahl: Rc<RefCell<Vec<&str>>> = Rc::new(RefCell::new(vec!["DMT", "NI", "EI", "VI", "LI", "RI", "HR", "FR", "NA", "NA", "NA", "NA", "NA", "NA", "NA", "NA"]));
 
+    let io_groesser_wahl: Rc<RefCell<Vec<f32>>> = Rc::new(RefCell::new(vec! [0.1, 0.125, 0.15, 0.175, 0.2, 0.225, 0.25, 0.275, 0.3, 0.325, 0.35, 0.375, 0.4, 0.425, 0.45, 0.475]));
+
+    let ce_wahl: Rc<RefCell<Vec<&str>>> = Rc::new(RefCell::new(vec!["DMT", "NI", "EI", "VI", "LI", "RI", "HR", "FR", "NA", "NA", "NA", "NA", "NA", "NA", "NA", "NA"]));
+
+    let i_gg_wahl: Rc<RefCell<Vec<i32>>> = Rc::new(RefCell::new(vec! [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 16, 18, 20]));
+
+    let ausloesezeit_i_gg_wahl: Rc<RefCell<Vec<f32>>> = Rc::new(RefCell::new(vec![0.04, 0.07, 0.1, 0.15, 0.175, 0.2, 0.25, 0.3, 0.4, 0.6, 0.8, 1.0, 1.4, 1.8, 2.2, 2.6, 3.0]));
+    
+    let io_gg_wahl: Rc<RefCell<Vec<i32>>> = Rc::new(RefCell::new(vec! [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 16, 18, 20]));
+
+    let ausloesezeit_io_gg_wahl: Rc<RefCell<Vec<f32>>> = Rc::new(RefCell::new(vec! [0.04, 0.07, 0.1, 0.15, 0.175, 0.2, 0.25, 0.3, 0.4, 0.6, 0.8, 1.0, 1.4, 1.8, 2.2, 2.6, 3.0]));
+
     let dip1_wahl: Rc<Cell<usize>> = Rc::new(Cell::new(0));
 
     let dip2_1_4_wahl:Rc<Cell<usize>> = Rc::new(Cell::new(0));
@@ -42,8 +53,7 @@ fn main() -> Result<(), Box<dyn Error>> {
 
     let dip3_6_8_wahl:Rc<Cell<usize>> = Rc::new(Cell::new(0));
 
-    let dip4_1_5_x_wahl:Rc<Cell<usize>> = Rc::new(Cell::new(0));
-    let dip4_1_5_xx_wahl:Rc<Cell<usize>> = Rc::new(Cell::new(0));
+    let dip4_1_5_wahl:Rc<Cell<usize>> = Rc::new(Cell::new(0));
     let dip4_6_8_wahl:Rc<Cell<usize>> = Rc::new(Cell::new(0));
 
     let dip5_1_4_wahl:Rc<Cell<usize>> = Rc::new(Cell::new(0));
@@ -105,13 +115,28 @@ fn main() -> Result<(), Box<dyn Error>> {
     let s3_5_wahl_on: Rc<RefCell<Vec<f32>>> = s3_5_wahl.clone();
     ui.on_S3_5_toggle(move |ein:bool| {
         if ein == true {
+            println!("S3-5 an");
             let mut v: std::cell::RefMut<'_, Vec<f32>> = s3_5_wahl_on.borrow_mut();
             v.clear();
-            v.extend([1.7, 1.75, 1.8, 1.85, 1.9, 1.95, 2.0, 2.05, 2.1, 2.15, 2.2, 2.25, 2.3, 2.4, 2.5, 0.00]);
+            v.extend([1.7, 1.75, 1.8, 1.85, 1.9, 1.95, 2.0, 2.05, 2.1, 2.15, 2.2, 2.25, 2.3, 2.4, 2.5]);
         } else {
+            println!("S3-5 aus");
             let mut v: std::cell::RefMut<'_, Vec<f32>> = s3_5_wahl_on.borrow_mut();
             v.clear();
             v.extend([0.9, 0.95, 1.0, 1.05, 1.1, 1.15, 1.2, 1.25, 1.3, 1.35, 1.4, 1.45, 1.5, 1.55, 1.6, 1.65]);
+        }
+    });
+
+    let io_groesser_wahl_on: Rc<RefCell<Vec<f32>>> = io_groesser_wahl.clone();
+    ui.on_S4_5_toggle(move |ein:bool| {
+        if ein == true {
+            let mut v: std::cell::RefMut<'_, Vec<f32>> = io_groesser_wahl_on.borrow_mut();
+            v.clear();
+            v.extend([0.5, 0.525, 0.575, 0.6, 0.625, 0.65, 0.675, 0.7, 0.725, 0.75, 0.8, 0.85, 0.9, 0.95, 1.0]);
+        } else {
+            let mut v: std::cell::RefMut<'_, Vec<f32>> = io_groesser_wahl_on.borrow_mut();
+            v.clear();
+            v.extend([0.1, 0.125, 0.15, 0.175, 0.2, 0.225, 0.25, 0.275, 0.3, 0.325, 0.35, 0.375, 0.4, 0.425, 0.45, 0.475]);
         }
     });
 
@@ -321,17 +346,6 @@ fn main() -> Result<(), Box<dyn Error>> {
 
 
 
-
-        let sw_s1 = dip3_6_8_wahl.clone();
-    ui.on_S3_5_toggle(move |ein:bool| {
-        println!("S1 ein = {}, sw_s1 vorher = {}", ein, sw_s1.get());
-        if ein == true {
-            sw_s1.set(sw_s1.get() + 1);
-        } else {
-            sw_s1.set(sw_s1.get().saturating_sub(1));
-        }
-    });
-
     let sw_s2 = dip3_6_8_wahl.clone();
     ui.on_S3_6_toggle(move |ein:bool| {
         println!("S2 ein = {}, sw_s2 vorher = {}", ein, sw_s2.get());
@@ -371,6 +385,303 @@ fn main() -> Result<(), Box<dyn Error>> {
             }
     });
 
+
+
+        let sw_s1 = dip4_1_5_wahl.clone();
+    ui.on_S4_1_toggle(move |ein:bool| {
+        println!("S1 ein = {}, sw_s1 vorher = {}", ein, sw_s1.get());
+        if ein == true {
+            sw_s1.set(sw_s1.get() + 1);
+        } else {
+            sw_s1.set(sw_s1.get().saturating_sub(1));
+        }
+    });
+
+    let sw_s2 = dip4_1_5_wahl.clone();
+    ui.on_S4_2_toggle(move |ein:bool| {
+        println!("S2 ein = {}, sw_s2 vorher = {}", ein, sw_s2.get());
+        if ein == true {
+            sw_s2.set(sw_s2.get() + 2);
+        } else {
+            sw_s2.set(sw_s2.get().saturating_sub(2));
+        }
+    });
+
+    let sw_s3 = dip4_1_5_wahl.clone();
+    ui.on_S4_3_toggle(move |ein:bool| {
+        println!("S3 ein = {}, sw_s3 vorher = {}", ein, sw_s3.get());
+        if ein == true {
+            sw_s3.set(sw_s3.get() + 4);
+        } else {
+            sw_s3.set(sw_s3.get().saturating_sub(4));
+        }
+    });
+
+    let sw_s4 = dip4_1_5_wahl.clone();
+    ui.on_S4_4_toggle(move |ein:bool| {
+        println!("S4 ein = {}, sw_s4 vorher = {}", ein, sw_s4.get());
+        if ein == true {
+            sw_s4.set(sw_s4.get() + 8);
+        } else {
+            sw_s4.set(sw_s4.get().saturating_sub(8));
+        }
+    });
+
+    let ui_clone_s4_1_5 = ui.as_weak();
+        ui.on_update_s4_1_5_clicked(move || {
+        let ui: AppWindow = ui_clone_s4_1_5.upgrade().unwrap();
+            let idx: usize = dip4_1_5_wahl.get();
+            let werte: Ref<Vec<f32>> = io_groesser_wahl.borrow();
+            if let Some(&wert) = werte.get(idx) {
+                ui.set_io_groesser(wert);
+            }
+    });
+
+    let sw_s2 = dip4_6_8_wahl.clone();
+    ui.on_S4_6_toggle(move |ein:bool| {
+        println!("S2 ein = {}, sw_s2 vorher = {}", ein, sw_s2.get());
+        if ein == true {
+            sw_s2.set(sw_s2.get() + 1);
+        } else {
+            sw_s2.set(sw_s2.get().saturating_sub(1));
+        }
+    });
+
+    let sw_s3 = dip4_6_8_wahl.clone();
+    ui.on_S4_7_toggle(move |ein:bool| {
+        println!("S3 ein = {}, sw_s3 vorher = {}", ein, sw_s3.get());
+        if ein == true {
+            sw_s3.set(sw_s3.get() + 2);
+        } else {
+            sw_s3.set(sw_s3.get().saturating_sub(2));
+        }
+    });
+
+    let sw_s4 = dip4_6_8_wahl.clone();
+    ui.on_S4_8_toggle(move |ein:bool| {
+        println!("S4 ein = {}, sw_s4 vorher = {}", ein, sw_s4.get());
+        if ein == true {
+            sw_s4.set(sw_s4.get() + 4);
+        } else {
+            sw_s4.set(sw_s4.get().saturating_sub(4));
+        }
+    });
+        let ui_clone_s4_6_8 = ui.as_weak();
+        ui.on_update_s4_6_8_clicked(move || {
+        let ui: AppWindow = ui_clone_s4_6_8.upgrade().unwrap();
+            let idx: usize = dip4_6_8_wahl.get();
+            let werte: Ref<Vec<&str>> = ce_wahl.borrow();
+            if let Some(&wert) = werte.get(idx) {
+                ui.set_ce_wahl(wert.into());
+            }
+    });
+
+
+    let sw_s1 = dip5_1_4_wahl.clone();
+    ui.on_S5_1_toggle(move |ein:bool| {
+        println!("S1 ein = {}, sw_s1 vorher = {}", ein, sw_s1.get());
+        if ein == true {
+            sw_s1.set(sw_s1.get() + 1);
+        } else {
+            sw_s1.set(sw_s1.get().saturating_sub(1));
+        }
+    });
+
+    let sw_s2 = dip5_1_4_wahl.clone();
+    ui.on_S5_2_toggle(move |ein:bool| {
+        println!("S2 ein = {}, sw_s2 vorher = {}", ein, sw_s2.get());
+        if ein == true {
+            sw_s2.set(sw_s2.get() + 2);
+        } else {
+            sw_s2.set(sw_s2.get().saturating_sub(2));
+        }
+    });
+
+    let sw_s3 = dip5_1_4_wahl.clone();
+    ui.on_S5_3_toggle(move |ein:bool| {
+        println!("S3 ein = {}, sw_s3 vorher = {}", ein, sw_s3.get());
+        if ein == true {
+            sw_s3.set(sw_s3.get() + 4);
+        } else {
+            sw_s3.set(sw_s3.get().saturating_sub(4));
+        }
+    });
+
+    let sw_s4 = dip5_1_4_wahl.clone();
+    ui.on_S5_4_toggle(move |ein:bool| {
+        println!("S4 ein = {}, sw_s4 vorher = {}", ein, sw_s4.get());
+        if ein == true {
+            sw_s4.set(sw_s4.get() + 8);
+        } else {
+            sw_s4.set(sw_s4.get().saturating_sub(8));
+        }
+    });
+
+    let ui_clone_s1 = ui.as_weak();
+    ui.on_update_s5_1_4_clicked(move || {
+        let ui: AppWindow = ui_clone_s1.upgrade().unwrap();
+            let idx: usize = dip5_1_4_wahl.get();
+            let werte: Ref<Vec<i32>> = i_gg_wahl.borrow();
+            if let Some(&wert) = werte.get(idx) {
+                ui.set_i_gg(wert);
+            }
+    });
+
+
+    let sw_s1 = dip5_5_8_wahl.clone();
+    ui.on_S5_5_toggle(move |ein:bool| {
+        println!("S1 ein = {}, sw_s1 vorher = {}", ein, sw_s1.get());
+        if ein == true {
+            sw_s1.set(sw_s1.get() + 1);
+        } else {
+            sw_s1.set(sw_s1.get().saturating_sub(1));
+        }
+    });
+
+    let sw_s2 = dip5_5_8_wahl.clone();
+    ui.on_S5_6_toggle(move |ein:bool| {
+        println!("S2 ein = {}, sw_s2 vorher = {}", ein, sw_s2.get());
+        if ein == true {
+            sw_s2.set(sw_s2.get() + 2);
+        } else {
+            sw_s2.set(sw_s2.get().saturating_sub(2));
+        }
+    });
+
+    let sw_s3 = dip5_5_8_wahl.clone();
+    ui.on_S5_7_toggle(move |ein:bool| {
+        println!("S3 ein = {}, sw_s3 vorher = {}", ein, sw_s3.get());
+        if ein == true {
+            sw_s3.set(sw_s3.get() + 4);
+        } else {
+            sw_s3.set(sw_s3.get().saturating_sub(4));
+        }
+    });
+
+    let sw_s4 = dip5_5_8_wahl.clone();
+    ui.on_S5_8_toggle(move |ein:bool| {
+        println!("S4 ein = {}, sw_s4 vorher = {}", ein, sw_s4.get());
+        if ein == true {
+            sw_s4.set(sw_s4.get() + 8);
+        } else {
+            sw_s4.set(sw_s4.get().saturating_sub(8));
+        }
+    });
+
+    let ui_clone_s1 = ui.as_weak();
+    ui.on_update_s5_5_8_clicked(move || {
+        let ui: AppWindow = ui_clone_s1.upgrade().unwrap();
+            let idx: usize = dip5_5_8_wahl.get();
+            let werte: Ref<Vec<f32>> = ausloesezeit_i_gg_wahl.borrow();
+            if let Some(&wert) = werte.get(idx) {
+                ui.set_ausloesezeit_i_gg(wert);
+            }
+    });
+
+
+
+    let sw_s1 = dip6_1_4_wahl.clone();
+    ui.on_S6_1_toggle(move |ein:bool| {
+        println!("S1 ein = {}, sw_s1 vorher = {}", ein, sw_s1.get());
+        if ein == true {
+            sw_s1.set(sw_s1.get() + 1);
+        } else {
+            sw_s1.set(sw_s1.get().saturating_sub(1));
+        }
+    });
+
+    let sw_s2 = dip6_1_4_wahl.clone();
+    ui.on_S6_2_toggle(move |ein:bool| {
+        println!("S2 ein = {}, sw_s2 vorher = {}", ein, sw_s2.get());
+        if ein == true {
+            sw_s2.set(sw_s2.get() + 2);
+        } else {
+            sw_s2.set(sw_s2.get().saturating_sub(2));
+        }
+    });
+
+    let sw_s3 = dip6_1_4_wahl.clone();
+    ui.on_S6_3_toggle(move |ein:bool| {
+        println!("S3 ein = {}, sw_s3 vorher = {}", ein, sw_s3.get());
+        if ein == true {
+            sw_s3.set(sw_s3.get() + 4);
+        } else {
+            sw_s3.set(sw_s3.get().saturating_sub(4));
+        }
+    });
+
+    let sw_s4 = dip6_1_4_wahl.clone();
+    ui.on_S6_4_toggle(move |ein:bool| {
+        println!("S4 ein = {}, sw_s4 vorher = {}", ein, sw_s4.get());
+        if ein == true {
+            sw_s4.set(sw_s4.get() + 8);
+        } else {
+            sw_s4.set(sw_s4.get().saturating_sub(8));
+        }
+    });
+
+    let ui_clone_s1 = ui.as_weak();
+    ui.on_update_s6_1_4_clicked(move || {
+        let ui: AppWindow = ui_clone_s1.upgrade().unwrap();
+            let idx: usize = dip6_1_4_wahl.get();
+            let werte: Ref<Vec<i32>> = io_gg_wahl.borrow();
+            if let Some(&wert) = werte.get(idx) {
+                ui.set_io_gg(wert);
+            }
+    });
+
+
+    let sw_s1 = dip6_5_8_wahl.clone();
+    ui.on_S6_5_toggle(move |ein:bool| {
+        println!("S1 ein = {}, sw_s1 vorher = {}", ein, sw_s1.get());
+        if ein == true {
+            sw_s1.set(sw_s1.get() + 1);
+        } else {
+            sw_s1.set(sw_s1.get().saturating_sub(1));
+        }
+    });
+
+    let sw_s2 = dip6_5_8_wahl.clone();
+    ui.on_S6_6_toggle(move |ein:bool| {
+        println!("S2 ein = {}, sw_s2 vorher = {}", ein, sw_s2.get());
+        if ein == true {
+            sw_s2.set(sw_s2.get() + 2);
+        } else {
+            sw_s2.set(sw_s2.get().saturating_sub(2));
+        }
+    });
+
+    let sw_s3 = dip6_5_8_wahl.clone();
+    ui.on_S6_7_toggle(move |ein:bool| {
+        println!("S3 ein = {}, sw_s3 vorher = {}", ein, sw_s3.get());
+        if ein == true {
+            sw_s3.set(sw_s3.get() + 4);
+        } else {
+            sw_s3.set(sw_s3.get().saturating_sub(4));
+        }
+    });
+
+    let sw_s4 = dip6_5_8_wahl.clone();
+    ui.on_S6_8_toggle(move |ein:bool| {
+        println!("S4 ein = {}, sw_s4 vorher = {}", ein, sw_s4.get());
+        if ein == true {
+            sw_s4.set(sw_s4.get() + 8);
+        } else {
+            sw_s4.set(sw_s4.get().saturating_sub(8));
+        }
+    });
+
+    let ui_clone_s1 = ui.as_weak();
+    ui.on_update_s6_5_8_clicked(move || {
+        let ui: AppWindow = ui_clone_s1.upgrade().unwrap();
+            let idx: usize = dip6_5_8_wahl.get();
+            let werte: Ref<Vec<f32>> = ausloesezeit_io_gg_wahl.borrow();
+            if let Some(&wert) = werte.get(idx) {
+                ui.set_ausloesezeit_io_gg(wert);
+            }
+    });
+
+    
     ui.run()?;
 
     Ok(())
